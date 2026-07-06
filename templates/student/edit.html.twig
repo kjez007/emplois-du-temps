@@ -1,0 +1,131 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier — {{ student.fullName }}{% endblock %}
+{% block body %}
+<div class="mb-4">
+    <a href="{{ path('student_show', {id: student.id}) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour à la fiche
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 800px; animation: slideInUp 0.6s ease;">
+    <div class="card-header bg-warning text-dark py-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-50 rounded-circle p-3 me-3">
+                <i class="bi bi-pencil-fill fs-3"></i>
+            </div>
+            <div>
+                <h3 class="mb-0">Modifier l'étudiant</h3>
+                <p class="mb-0 opacity-75">{{ student.fullName }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-5">
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+        
+        <div class="alert alert-info mb-4" role="alert">
+            <i class="bi bi-info-circle me-2"></i>
+            Modifiez les informations ci-dessous et cliquez sur "Mettre à jour" pour enregistrer les changements.
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.firstName, {'attr': {'class': 'form-control', 'placeholder': 'Prénom', 'id': 'firstName'}}) }}
+                    {{ form_label(form.firstName, 'Prénom', {'label_attr': {'for': 'firstName'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.lastName, {'attr': {'class': 'form-control', 'placeholder': 'Nom', 'id': 'lastName'}}) }}
+                    {{ form_label(form.lastName, 'Nom', {'label_attr': {'for': 'lastName'}}) }}
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="form-floating">
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'Email', 'id': 'email'}}) }}
+                    {{ form_label(form.email, 'Email', {'label_attr': {'for': 'email'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.birthDate, {'attr': {'class': 'form-control', 'placeholder': 'Date de naissance', 'id': 'birthDate'}}) }}
+                    {{ form_label(form.birthDate, 'Date de naissance', {'label_attr': {'for': 'birthDate'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.filiere, {'attr': {'class': 'form-control', 'placeholder': 'Filière', 'id': 'filiere'}}) }}
+                    {{ form_label(form.filiere, 'Filière', {'label_attr': {'for': 'filiere'}}) }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-5">
+            <div class="d-flex gap-2">
+                <a href="{{ path('student_show', {id: student.id}) }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle me-2"></i>Annuler
+                </a>
+                <form method="post" action="{{ path('student_delete', {id: student.id}) }}"
+                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet étudiant ? Cette action est irréversible.')"
+                      class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ student.id) }}">
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+            {{ form_widget(form.save, {'attr': {'class': 'btn btn-warning btn-lg px-5'}}) }}
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<style>
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    line-height: 1.25;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    border: none;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #e0a800, #d39e00);
+    color: #000;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+</style>
+{% endblock %}

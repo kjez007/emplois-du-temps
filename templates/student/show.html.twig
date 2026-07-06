@@ -1,0 +1,169 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ student.fullName }}{% endblock %}
+{% block body %}
+<div class="mb-4">
+    <a href="{{ path('student_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 900px; animation: slideInUp 0.6s ease;">
+    <div class="card-header bg-primary text-white py-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <div class="bg-white bg-opacity-25 rounded-circle p-4 me-4">
+                    <i class="bi bi-person-fill fs-2"></i>
+                </div>
+                <div>
+                    <h2 class="mb-1">{{ student.fullName }}</h2>
+                    <p class="mb-0 opacity-75">Fiche détaillée de l'étudiant</p>
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-white bg-opacity-25 text-white fs-6">
+                    ID: #{{ student.id }}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-body p-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="bg-light rounded-3 p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary rounded-circle p-2 me-3">
+                            <i class="bi bi-person text-white"></i>
+                        </div>
+                        <h5 class="mb-0 text-primary">Informations personnelles</h5>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Prénom</label>
+                        <p class="fs-5 mb-0">{{ student.firstName }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Nom</label>
+                        <p class="fs-5 mb-0">{{ student.lastName }}</p>
+                    </div>
+                    <div>
+                        <label class="text-muted small fw-bold text-uppercase">Date de naissance</label>
+                        <p class="fs-5 mb-0">
+                            {% if student.birthDate %}
+                                {{ student.birthDate|date('d/m/Y') }}
+                                <span class="text-muted">({{ "now"|date("Y") - student.birthDate|date("Y") }} ans)</span>
+                            {% else %}
+                                <span class="text-muted">Non renseignée</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="bg-light rounded-3 p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success rounded-circle p-2 me-3">
+                            <i class="bi bi-book text-white"></i>
+                        </div>
+                        <h5 class="mb-0 text-success">Informations académiques</h5>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Email</label>
+                        <p class="fs-5 mb-0">
+                            <a href="mailto:{{ student.email }}" class="text-decoration-none">
+                                <i class="bi bi-envelope me-2"></i>{{ student.email }}
+                            </a>
+                        </p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Filière</label>
+                        <p class="fs-5 mb-0">
+                            {% if student.filiere %}
+                                <span class="badge-filiere">{{ student.filiere }}</span>
+                            {% else %}
+                                <span class="text-muted">Non renseignée</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div>
+                        <label class="text-muted small fw-bold text-uppercase">Date d'inscription</label>
+                        <p class="fs-5 mb-0">
+                            <i class="bi bi-calendar-check me-2 text-success"></i>
+                            {{ student.createdAt|date('d/m/Y à H:i') }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-4" role="alert">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Statut :</strong> Étudiant actif dans le système depuis {{ student.createdAt|date('d/m/Y') }}
+        </div>
+    </div>
+    
+    <div class="card-footer bg-light py-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <small class="text-muted">
+                    <i class="bi bi-clock me-1"></i>
+                    Dernière mise à jour : {{ student.updatedAt|date('d/m/Y') }}
+                </small>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ path('student_edit', {id: student.id}) }}" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i>Modifier
+                </a>
+                <form method="post" action="{{ path('student_delete', {id: student.id}) }}"
+                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet étudiant ? Cette action est irréversible.')">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ student.id) }}">
+                    <button class="btn btn-danger">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+    transition: all 0.3s ease;
+}
+
+.bg-light:hover {
+    background-color: #e9ecef !important;
+    transform: translateY(-2px);
+}
+
+.text-uppercase {
+    letter-spacing: 0.5px;
+}
+
+.badge-filiere {
+    background: linear-gradient(135deg, #e8f0fe, #d4e4fa);
+    color: #1a3c6e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(26, 60, 110, 0.1);
+}
+
+a.text-decoration-none:hover {
+    text-decoration: underline !important;
+}
+</style>
+{% endblock %}

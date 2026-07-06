@@ -1,0 +1,176 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ matter.name }}{% endblock %}
+{% block body %}
+<div class="mb-4">
+    <a href="{{ path('matter_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 900px; animation: slideInUp 0.6s ease;">
+    <div class="card-header bg-primary text-white py-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <div class="bg-white bg-opacity-25 rounded-circle p-4 me-4">
+                    <i class="bi bi-book-fill fs-2"></i>
+                </div>
+                <div>
+                    <h2 class="mb-1">{{ matter.name }}</h2>
+                    <p class="mb-0 opacity-75">Détails de la matière</p>
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-white bg-opacity-25 text-white fs-6">
+                    ID: #{{ matter.id }}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card-body p-5">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="bg-light rounded-3 p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary rounded-circle p-2 me-3">
+                            <i class="bi bi-book text-white"></i>
+                        </div>
+                        <h5 class="mb-0 text-primary">Informations matière</h5>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Nom de la matière</label>
+                        <p class="fs-5 mb-0">{{ matter.name }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Professeur</label>
+                        <p class="fs-5 mb-0">{{ matter.professorName }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Horaire</label>
+                        <p class="fs-5 mb-0">
+                            <i class="bi bi-clock me-2"></i>{{ matter.schedule|date('H:i') }}
+                        </p>
+                    </div>
+                    <div>
+                        <label class="text-muted small fw-bold text-uppercase">Jour de la semaine</label>
+                        <p class="fs-5 mb-0">
+                            <i class="bi bi-calendar-week me-2"></i>{{ matter.dayOfWeek }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="bg-light rounded-3 p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-success rounded-circle p-2 me-3">
+                            <i class="bi bi-graph-up text-white"></i>
+                        </div>
+                        <h5 class="mb-0 text-success">Progression</h5>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Séance actuelle</label>
+                        <p class="fs-5 mb-0">{{ matter.currentSession }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Total des séances</label>
+                        <p class="fs-5 mb-0">{{ matter.totalSessions }}</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small fw-bold text-uppercase">Progression</label>
+                        <div class="progress mb-2" style="height: 25px;">
+                            <div class="progress-bar bg-success" role="progressbar" 
+                                 style="width: {{ matter.progress }}%"
+                                 aria-valuenow="{{ matter.progress }}" 
+                                 aria-valuemin="0" aria-valuemax="100">
+                                {{ matter.progress|round(0) }}%
+                            </div>
+                        </div>
+                        <small class="text-muted">{{ matter.remainingSessions }} séance{{ matter.remainingSessions != 1 ? 's' : '' }} restante{{ matter.remainingSessions != 1 ? 's' : '' }}</small>
+                    </div>
+                    {% if matter.student %}
+                        <div>
+                            <label class="text-muted small fw-bold text-uppercase">Étudiant</label>
+                            <p class="fs-5 mb-0">
+                                <a href="{{ path('student_show', {id: matter.student.id}) }}" class="text-decoration-none">
+                                    <i class="bi bi-person me-2"></i>{{ matter.student.fullName }}
+                                </a>
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-4" role="alert">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Statut :</strong> 
+            {% if matter.progress >= 100 %}
+                <span class="text-success">Matière terminée</span>
+            {% elseif matter.progress >= 75 %}
+                <span class="text-warning">Presque terminée</span>
+            {% elseif matter.progress >= 50 %}
+                <span class="text-info">En bonne progression</span>
+            {% else %}
+                <span class="text-primary">Début du cours</span>
+            {% endif %}
+            - Ajoutée le {{ matter.createdAt|date('d/m/Y') }}
+        </div>
+        
+            </div>
+    
+    <div class="card-footer bg-light py-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <small class="text-muted">
+                    <i class="bi bi-clock me-1"></i>
+                    Dernière mise à jour : {{ matter.updatedAt|date('d/m/Y') }}
+                </small>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ path('matter_edit', {id: matter.id}) }}" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i>Modifier
+                </a>
+                <form method="post" action="{{ path('matter_delete', {id: matter.id}) }}"
+                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette matière ? Cette action est irréversible.')">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ matter.id) }}">
+                    <button class="btn btn-danger">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+    transition: all 0.3s ease;
+}
+
+.bg-light:hover {
+    background-color: #e9ecef !important;
+    transform: translateY(-2px);
+}
+
+.text-uppercase {
+    letter-spacing: 0.5px;
+}
+
+a.text-decoration-none:hover {
+    text-decoration: underline !important;
+}
+</style>
+{% endblock %}

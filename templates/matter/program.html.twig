@@ -1,0 +1,204 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Programme{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="fw-bold mb-0"><i class="bi bi-calendar3 me-2 text-primary"></i>Programme</h1>
+        <p class="text-muted mb-0">Emploi du temps par filière</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="bi bi-book me-2"></i>Sélectionner une filière</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" action="{{ path('matter_program') }}">
+            <div class="row">
+                <div class="col-md-8">
+                    <select name="filiere" class="form-control" required>
+                        <option value="">Choisissez une filière...</option>
+                        {% for filiere in filieres %}
+                            <option value="{{ filiere }}" {% if selectedFiliere and selectedFiliere == filiere %}selected{% endif %}>
+                                {{ filiere }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search me-2"></i>Afficher les matières
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if selectedFiliere %}
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-book-fill me-2"></i>
+                    Matières de la filière {{ selectedFiliere }}
+                </h5>
+                <span class="badge bg-white bg-opacity-25">
+                    {% set totalMatters = 0 %}
+                    {% set totalStudents = 0 %}
+                    {% for studentData in mattersByStudent %}
+                        {% set totalStudents = totalStudents + 1 %}
+                        {% for day, dayMatters in studentData.mattersByDay %}
+                            {% set totalMatters = totalMatters + dayMatters|length %}
+                        {% endfor %}
+                    {% endfor %}
+                    {{ totalStudents }} étudiant{{ totalStudents != 1 ? 's' : '' }} - {{ totalMatters }} matière{{ totalMatters != 1 ? 's' : '' }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {% for studentData in mattersByStudent %}
+        {% set student = studentData.student %}
+        {% set mattersByDay = studentData.mattersByDay %}
+        
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-person-fill me-2"></i>
+                        {{ student.fullName }}
+                        {% if student.email %}
+                            <small class="ms-2 opacity-75">({{ student.email }})</small>
+                        {% endif %}
+                    </h5>
+                    {% set studentTotalMatters = 0 %}
+                    {% for day, dayMatters in mattersByDay %}
+                        {% set studentTotalMatters = studentTotalMatters + dayMatters|length %}
+                    {% endfor %}
+                    <span class="badge bg-white bg-opacity-25">{{ studentTotalMatters }} matière{{ studentTotalMatters != 1 ? 's' : '' }}</span>
+                </div>
+            </div>
+            
+            {% for day, dayMatters in mattersByDay %}
+                {% if dayMatters is not empty %}
+                    <div class="card-body p-0">
+                        <div class="bg-light p-2 border-bottom">
+                            <h6 class="mb-0 text-primary">
+                                <i class="bi bi-calendar-week me-2"></i>{{ day }}
+                                <span class="badge bg-primary float-end">{{ dayMatters|length }} cours</span>
+                            </h6>
+                        </div>
+                        {% for matter in dayMatters %}
+                            <div class="d-flex align-items-center p-3 border-bottom">
+                                <div class="flex-grow-1">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-3">
+                                            <div class="text-center">
+                                                <div class="badge bg-primary fs-6 mb-1">
+                                                    <i class="bi bi-clock me-1"></i>{{ matter.schedule|date('H:i') }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <h6 class="mb-1 text-primary">{{ matter.professorName }}</h6>
+                                            <small class="text-muted">Professeur</small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h5 class="mb-1">{{ matter.name }}</h5>
+                                            <small class="text-muted">Matière</small>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="text-end">
+                                                <div class="progress mb-1" style="height: 8px;">
+                                                    <div class="progress-bar bg-success" role="progressbar" 
+                                                         style="width: {{ matter.progress }}%"
+                                                         aria-valuenow="{{ matter.progress }}" 
+                                                         aria-valuemin="0" aria-valuemax="100">
+                                                    </div>
+                                                </div>
+                                                <small class="text-muted">{{ matter.currentSession }}/{{ matter.totalSessions }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <div class="btn-group" role="group">
+                                        <a href="{{ path('matter_show', {id: matter.id}) }}" class="btn btn-sm btn-outline-info" title="Voir">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{{ path('matter_edit', {id: matter.id}) }}" class="btn btn-sm btn-outline-warning" title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+            
+            {% set studentHasAnyMatter = false %}
+            {% for day, dayMatters in mattersByDay %}
+                {% if dayMatters is not empty %}
+                    {% set studentHasAnyMatter = true %}
+                {% endif %}
+            {% endfor %}
+            
+            {% if not studentHasAnyMatter %}
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-calendar-x display-6 text-muted"></i>
+                    <p class="mt-2 text-muted mb-0">Aucune matière enregistrée pour cet étudiant</p>
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    {% set hasAnyMatter = false %}
+    {% for studentData in mattersByStudent %}
+        {% for day, dayMatters in studentData.mattersByDay %}
+            {% if dayMatters is not empty %}
+                {% set hasAnyMatter = true %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    {% if not hasAnyMatter %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-calendar-x display-1 text-muted"></i>
+                <h4 class="mt-3 text-muted">Aucune matière trouvée</h4>
+                <p class="text-muted">La filière {{ selectedFiliere }} n'a aucune matière enregistrée.</p>
+                <a href="{{ path('matter_new') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-1"></i>Ajouter une matière
+                </a>
+            </div>
+        </div>
+    {% endif %}
+{% endif %}
+
+<style>
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.border-bottom:last-child {
+    border-bottom: none !important;
+}
+
+.progress {
+    background-color: #e9ecef;
+}
+
+.badge {
+    font-size: 0.8em;
+}
+</style>
+{% endblock %}

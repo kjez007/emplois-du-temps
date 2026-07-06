@@ -1,0 +1,143 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier — {{ matter.name }}{% endblock %}
+{% block body %}
+<div class="mb-4">
+    <a href="{{ path('matter_show', {id: matter.id}) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour aux détails
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 800px; animation: slideInUp 0.6s ease;">
+    <div class="card-header bg-warning text-dark py-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-50 rounded-circle p-3 me-3">
+                <i class="bi bi-pencil-fill fs-3"></i>
+            </div>
+            <div>
+                <h3 class="mb-0">Modifier la matière</h3>
+                <p class="mb-0 opacity-75">{{ matter.name }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-5">
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+        
+        <div class="alert alert-info mb-4" role="alert">
+            <i class="bi bi-info-circle me-2"></i>
+            Modifiez les informations ci-dessous et cliquez sur "Mettre à jour" pour enregistrer les changements.
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.name, {'attr': {'class': 'form-control', 'placeholder': 'Nom de la matière', 'id': 'name'}}) }}
+                    {{ form_label(form.name, 'Nom de la matière', {'label_attr': {'for': 'name'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.professorName, {'attr': {'class': 'form-control', 'placeholder': 'Nom du professeur', 'id': 'professorName'}}) }}
+                    {{ form_label(form.professorName, 'Nom du professeur', {'label_attr': {'for': 'professorName'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.schedule, {'attr': {'class': 'form-control', 'placeholder': 'Horaire', 'id': 'schedule'}}) }}
+                    {{ form_label(form.schedule, 'Horaire', {'label_attr': {'for': 'schedule'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.dayOfWeek, {'attr': {'class': 'form-control', 'placeholder': 'Jour de la semaine', 'id': 'dayOfWeek'}}) }}
+                    {{ form_label(form.dayOfWeek, 'Jour de la semaine', {'label_attr': {'for': 'dayOfWeek'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.totalSessions, {'attr': {'class': 'form-control', 'placeholder': 'Nombre total de séances', 'id': 'totalSessions'}}) }}
+                    {{ form_label(form.totalSessions, 'Nombre total de séances', {'label_attr': {'for': 'totalSessions'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.currentSession, {'attr': {'class': 'form-control', 'placeholder': 'Séance actuelle', 'id': 'currentSession'}}) }}
+                    {{ form_label(form.currentSession, 'Séance actuelle', {'label_attr': {'for': 'currentSession'}}) }}
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="form-floating">
+                    {{ form_widget(form.student, {'attr': {'class': 'form-control', 'placeholder': 'Étudiant', 'id': 'student'}}) }}
+                    {{ form_label(form.student, 'Étudiant', {'label_attr': {'for': 'student'}}) }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-5">
+            <div class="d-flex gap-2">
+                <a href="{{ path('matter_show', {id: matter.id}) }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle me-2"></i>Annuler
+                </a>
+                <form method="post" action="{{ path('matter_delete', {id: matter.id}) }}"
+                      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette matière ? Cette action est irréversible.')"
+                      class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ matter.id) }}">
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="bi bi-trash me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+            {{ form_widget(form.save) }}
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<style>
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    line-height: 1.25;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    border: none;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #e0a800, #d39e00);
+    color: #000;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+</style>
+{% endblock %}

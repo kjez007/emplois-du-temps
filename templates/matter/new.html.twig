@@ -1,0 +1,111 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouvelle matière{% endblock %}
+{% block body %}
+<div class="mb-4">
+    <a href="{{ path('matter_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 800px; animation: slideInUp 0.6s ease;">
+    <div class="card-header bg-primary text-white py-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                <i class="bi bi-book-plus-fill fs-3"></i>
+            </div>
+            <div>
+                <h3 class="mb-0">Ajouter une matière</h3>
+                <p class="mb-0 opacity-75">Remplissez les informations ci-dessous</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-5">
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.name, {'attr': {'class': 'form-control', 'placeholder': 'Nom de la matière', 'id': 'name'}}) }}
+                    {{ form_label(form.name, 'Nom de la matière', {'label_attr': {'for': 'name'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.professorName, {'attr': {'class': 'form-control', 'placeholder': 'Nom du professeur', 'id': 'professorName'}}) }}
+                    {{ form_label(form.professorName, 'Nom du professeur', {'label_attr': {'for': 'professorName'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.schedule, {'attr': {'class': 'form-control', 'placeholder': 'Horaire', 'id': 'schedule'}}) }}
+                    {{ form_label(form.schedule, 'Horaire', {'label_attr': {'for': 'schedule'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.dayOfWeek, {'attr': {'class': 'form-control', 'placeholder': 'Jour de la semaine', 'id': 'dayOfWeek'}}) }}
+                    {{ form_label(form.dayOfWeek, 'Jour de la semaine', {'label_attr': {'for': 'dayOfWeek'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.totalSessions, {'attr': {'class': 'form-control', 'placeholder': 'Nombre total de séances', 'id': 'totalSessions'}}) }}
+                    {{ form_label(form.totalSessions, 'Nombre total de séances', {'label_attr': {'for': 'totalSessions'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.currentSession, {'attr': {'class': 'form-control', 'placeholder': 'Séance actuelle', 'id': 'currentSession'}}) }}
+                    {{ form_label(form.currentSession, 'Séance actuelle', {'label_attr': {'for': 'currentSession'}}) }}
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="form-floating">
+                    {{ form_widget(form.student, {'attr': {'class': 'form-control', 'placeholder': 'Étudiant', 'id': 'student'}}) }}
+                    {{ form_label(form.student, 'Étudiant', {'label_attr': {'for': 'student'}}) }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-5">
+            <a href="{{ path('matter_index') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle me-2"></i>Annuler
+            </a>
+            {{ form_widget(form.save) }}
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<style>
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    line-height: 1.25;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+</style>
+{% endblock %}

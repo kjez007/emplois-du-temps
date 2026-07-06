@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nouvel étudiant{% endblock %}
+{% block body %}
+<div class="mb-4 animate__animated animate__fadeIn">
+    <a href="{{ path('student_index') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour à la liste
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 800px; animation: slideInUp 0.6s ease;">
+    <div class="card-header bg-primary text-white py-4">
+        <div class="d-flex align-items-center">
+            <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                <i class="bi bi-person-plus-fill fs-3"></i>
+            </div>
+            <div>
+                <h3 class="mb-0">Ajouter un étudiant</h3>
+                <p class="mb-0 opacity-75">Remplissez les informations ci-dessous</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-5">
+        {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.firstName, {'attr': {'class': 'form-control', 'placeholder': 'Prénom', 'id': 'firstName'}}) }}
+                    {{ form_label(form.firstName, 'Prénom', {'label_attr': {'for': 'firstName'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.lastName, {'attr': {'class': 'form-control', 'placeholder': 'Nom', 'id': 'lastName'}}) }}
+                    {{ form_label(form.lastName, 'Nom', {'label_attr': {'for': 'lastName'}}) }}
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="form-floating">
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control', 'placeholder': 'Email', 'id': 'email'}}) }}
+                    {{ form_label(form.email, 'Email', {'label_attr': {'for': 'email'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.birthDate, {'attr': {'class': 'form-control', 'placeholder': 'Date de naissance', 'id': 'birthDate'}}) }}
+                    {{ form_label(form.birthDate, 'Date de naissance', {'label_attr': {'for': 'birthDate'}}) }}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-floating">
+                    {{ form_widget(form.filiere, {'attr': {'class': 'form-control', 'placeholder': 'Filière', 'id': 'filiere'}}) }}
+                    {{ form_label(form.filiere, 'Filière', {'label_attr': {'for': 'filiere'}}) }}
+                </div>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between mt-5">
+            <a href="{{ path('student_index') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle me-2"></i>Annuler
+            </a>
+            {{ form_widget(form.save, {'attr': {'class': 'btn btn-primary btn-lg px-5'}}) }}
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<style>
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.form-floating > .form-control {
+    height: calc(3.5rem + 2px);
+    line-height: 1.25;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+</style>
+{% endblock %}
